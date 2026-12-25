@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E3A2F">
+<title>Alojamento Rio Neiva · Guia Digital de Hóspedes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F3EE;
+    --outer-bg: #E8E4DA;
+    --text: #1C1E1B;
+    --text-2: #4E544C;
+    --text-muted: #72796F;
+    --primary: #1E3A2F;
+    --primary-dark: #13271F;
+    --primary-soft: #E9F0EC;
+    --accent: #A6683B;
+    --accent-soft: #F8F0E8;
+    --accent-border: rgba(166, 104, 59, 0.24);
+    --eyebrow-light: #E8C7A8;
+    --border: #E3DFD5;
+    --qr-outer-border: rgba(30, 58, 47, 0.30);
+    --qr-inner-border: rgba(166, 104, 59, 0.44);
+    --nav-bg: rgba(245, 243, 238, 0.94);
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --font-display: "Lora", Georgia, serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --hero-title-size: 31px;
+    --card-title-size: 21px;
+    --section-title-size: 27px;
+    --surface: #FFFFFF;
+    --shadow-sm: 0 2px 12px rgba(24, 24, 24, 0.05);
+    --shadow-md: 0 12px 28px rgba(24, 24, 24, 0.10);
+    --cat-restaurants: var(--accent);
+    --cat-restaurants-soft: var(--accent-soft);
+    --cat-cafes: #B57B2A;
+    --cat-cafes-soft: #FCF5E8;
+    --cat-visit: var(--primary);
+    --cat-visit-soft: var(--primary-soft);
+    --cat-essentials: #4B6A62;
+    --cat-essentials-soft: #EDF3F1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { background: var(--outer-bg); color: var(--text); font-family: var(--font-body); line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  .app-shell { width: 100%; max-width: 430px; min-height: 100vh; margin: 0 auto; background: var(--bg); box-shadow: 0 0 50px rgba(24, 24, 24, 0.08); padding-bottom: 92px; position: relative; }
+  .hero { position: relative; height: 312px; overflow: hidden; background: var(--primary-dark); }
+  body.theme-coastal .hero { border-radius: 0 0 26px 26px; }
+  body.theme-nature .hero { height: 306px; border-bottom: 3px solid var(--accent); }
+  .hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,18,22,0.54) 0%, rgba(16,18,22,0.14) 44%, rgba(16,18,22,0.80) 100%); }
+  body.theme-coastal .hero-scrim { background: linear-gradient(180deg, rgba(13,49,77,0.48) 0%, rgba(13,49,77,0.12) 45%, rgba(13,49,77,0.78) 100%); }
+  body.theme-nature .hero-scrim { background: linear-gradient(180deg, rgba(19,39,31,0.52) 0%, rgba(19,39,31,0.14) 45%, rgba(19,39,31,0.82) 100%); }
+  .hero-topbar { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 3; }
+  .demo-pill { background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.28); color: #FFFFFF; font-size: 10.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lang-switcher { display: inline-flex; background: rgba(20,22,26,0.48); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.24); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0; }
+  .lang-btn { border: none; background: transparent; color: rgba(255,255,255,0.88); font-family: inherit; font-size: 10.5px; font-weight: 700; padding: 4px 8px; border-radius: 999px; cursor: pointer; transition: all 0.16s ease; }
+  .lang-btn.active { background: #FFFFFF; color: var(--primary); }
+  .hero-bottom { position: absolute; left: 18px; right: 18px; bottom: 44px; z-index: 2; color: #FFFFFF; }
+  .hero-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em; color: var(--eyebrow-light); margin-bottom: 5px; text-transform: uppercase; }
+  .hero-title { font-family: var(--font-display); font-size: var(--hero-title-size); font-weight: 600; line-height: 1.06; letter-spacing: 0.01em; text-shadow: 0 2px 12px rgba(0,0,0,0.35); }
+  .hero-address { font-size: 12.5px; color: rgba(255,255,255,0.92); margin-top: 6px; }
+  .quick-actions { margin: -28px 16px 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 12px 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; box-shadow: var(--shadow-md); position: relative; z-index: 5; }
+  body.theme-coastal .quick-actions { border-radius: 24px; box-shadow: 0 14px 30px rgba(20, 70, 107, 0.12); }
+  body.theme-nature .quick-actions { border-width: 1.5px; }
+  .qa-btn { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 6px 2px; text-decoration: none; color: var(--text); cursor: pointer; font-family: inherit; border-radius: 12px; transition: background 0.15s ease; }
+  .qa-btn:active { background: var(--bg); }
+  .qa-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; }
+  body.theme-nature .qa-icon { border-radius: 11px; }
+  .qa-icon.warm { background: var(--accent-soft); color: var(--accent); }
+  .qa-label { font-size: 10.8px; font-weight: 600; color: var(--text); white-space: nowrap; }
+  .main-content { padding: 18px 16px 20px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm); margin-bottom: 14px; }
+  body.theme-nature .card { border-width: 1.5px; }
+  body.theme-alentejo .card { border-top: 2px solid var(--border); }
+  .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .card-icon { width: 38px; height: 38px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  body.theme-coastal .card-icon { border-radius: 50%; }
+  body.theme-nature .card-icon { border-radius: 10px; }
+  .card-icon.terracotta { background: var(--accent-soft); color: var(--accent); }
+  .card-title { font-family: var(--font-display); font-size: var(--card-title-size); font-weight: 600; line-height: 1.14; color: var(--text); }
+  .card-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .wifi-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .wifi-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 12px; min-width: 0; }
+  .wifi-box-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 3px; }
+  .wifi-box-val { font-size: 12.8px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wifi-box-val.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; letter-spacing: 0.02em; color: var(--primary); }
+  .btn-primary { width: 100%; border: none; background: var(--primary); color: #FFFFFF; font-family: inherit; font-size: 13.5px; font-weight: 600; padding: 12px 16px; border-radius: var(--radius-md); display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; text-decoration: none; transition: background 0.18s ease, transform 0.12s ease; }
+  body.theme-coastal .btn-primary { border-radius: 999px; }
+  .btn-primary:active { transform: scale(0.985); }
+  .btn-primary.copied { background: #2E6B4E; }
+  .btn-terracotta { background: var(--accent); color: #FFFFFF; }
+  .btn-outline { width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 600; padding: 11px 14px; border-radius: var(--radius-md); display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; text-decoration: none; margin-top: 8px; }
+  body.theme-coastal .btn-outline { border-radius: 999px; }
+  .placeholder-note { font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 10px; }
+  .time-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .time-pill { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 11px 12px; }
+  .time-pill-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 3px; }
+  .time-pill-val { font-size: 13.8px; font-weight: 600; color: var(--text); }
+  .steps-list { display: flex; flex-direction: column; gap: 13px; }
+  .step-item { display: flex; gap: 11px; align-items: flex-start; }
+  .step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .step-title { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .step-desc { font-size: 12.5px; color: var(--text-2); line-height: 1.48; }
+  .luggage-note { margin-top: 14px; padding: 12px 13px; border-radius: var(--radius-md); background: var(--accent-soft); border: 1px solid var(--accent-border); font-size: 12.2px; color: var(--text-2); line-height: 1.45; }
+  .luggage-note strong { display: block; color: var(--accent); font-size: 12.5px; margin-bottom: 2px; }
+  .accordion-list { display: flex; flex-direction: column; gap: 8px; }
+  .acc-item { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg); overflow: hidden; }
+  .acc-btn { width: 100%; border: none; background: transparent; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: inherit; font-size: 13.2px; font-weight: 600; color: var(--text); text-align: left; cursor: pointer; }
+  .acc-chevron { transition: transform 0.2s ease; color: var(--text-muted); flex-shrink: 0; }
+  .acc-item.open .acc-chevron { transform: rotate(180deg); color: var(--primary); }
+  .acc-body { display: none; padding: 0 14px 13px; font-size: 12.6px; color: var(--text-2); line-height: 1.5; }
+  .acc-item.open .acc-body { display: block; }
+  .gallery-strip { display: flex; gap: 11px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .gallery-strip::-webkit-scrollbar { display: none; }
+  .gallery-card { flex: 0 0 78%; scroll-snap-align: start; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); background: var(--bg); cursor: pointer; }
+  .gallery-card img { width: 100%; height: 165px; object-fit: cover; display: block; }
+  .gallery-caption { padding: 9px 11px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+  .section-intro { margin-bottom: 14px; position: relative; padding-bottom: 10px; }
+  .section-intro::after { content: ""; position: absolute; left: 0; bottom: 0; width: 42px; height: 2.5px; border-radius: 99px; background: var(--accent); }
+  .section-intro h2 { font-family: var(--font-display); font-size: var(--section-title-size); font-weight: 600; line-height: 1.12; color: var(--text); margin-bottom: 6px; }
+  .section-intro p { font-size: 13px; color: var(--text-2); line-height: 1.48; }
+  /* Filter bar: flex-wrap guarantees zero clipping on 390px screens */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 7px; padding-bottom: 15px; }
+  .filter-pill { border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font-family: inherit; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px; white-space: nowrap; cursor: pointer; transition: all 0.16s ease; }
+  .filter-pill.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); box-shadow: 0 4px 12px rgba(24, 24, 24, 0.12); }
+  /* Upgraded Luxury Hotel Concierge Cards */
+  .places-list { display: flex; flex-direction: column; gap: 13px; }
+  .place-card {
+    --cat-color: var(--cat-restaurants);
+    --cat-soft: var(--cat-restaurants-soft);
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 15px 16px 15px 19px;
+    box-shadow: 0 4px 18px rgba(24, 24, 24, 0.055);
+    overflow: hidden;
+  }
+  .place-card.cat-restaurants { --cat-color: var(--cat-restaurants); --cat-soft: var(--cat-restaurants-soft); }
+  .place-card.cat-cafes { --cat-color: var(--cat-cafes); --cat-soft: var(--cat-cafes-soft); }
+  .place-card.cat-visit { --cat-color: var(--cat-visit); --cat-soft: var(--cat-visit-soft); }
+  .place-card.cat-essentials { --cat-color: var(--cat-essentials); --cat-soft: var(--cat-essentials-soft); }
+  /* Accent strip: left vertical strip for alentejo & nature, sleek top bar for coastal */
+  .place-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4.5px;
+    background: var(--cat-color);
+  }
+  body.theme-coastal .place-card { padding: 17px 16px 15px; border-radius: 20px; }
+  body.theme-coastal .place-card::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 4px; }
+  body.theme-nature .place-card { border-width: 1.5px; }
+  .place-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .cat-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--cat-color); background: var(--cat-soft);
+    padding: 4px 10px 4px 7px; border-radius: 999px;
+  }
+  .cat-badge svg { flex-shrink: 0; }
+  .walk-badge {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 4.5px;
+    font-size: 11px; font-weight: 600; color: var(--text-2);
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .walk-badge svg { color: var(--cat-color); flex-shrink: 0; }
+  .place-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .place-name { font-family: var(--font-display); font-size: 21px; font-weight: 700; line-height: 1.15; color: var(--text); }
+  .pick-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+    color: #8A5A14; background: linear-gradient(135deg, #FDF4DF 0%, #F8E5B8 100%);
+    border: 1px solid rgba(181, 123, 42, 0.34);
+    padding: 3.5px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+  }
+  .place-street { display: flex; align-items: center; gap: 5px; font-size: 11.8px; color: var(--text-muted); margin-bottom: 11px; }
+  .place-street svg { flex-shrink: 0; opacity: 0.8; }
+  .place-tip-box {
+    background: var(--cat-soft);
+    border-left: 3px solid var(--cat-color);
+    border-radius: 0 11px 11px 0;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  body.theme-coastal .place-tip-box { border-radius: 12px; border-left: 3px solid var(--cat-color); }
+  .tip-label {
+    display: inline-flex; align-items: center; gap: 4.5px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--cat-color); margin-bottom: 4px;
+  }
+  .place-tip { font-size: 12.7px; color: var(--text); line-height: 1.5; margin: 0; }
+  .place-footer { display: flex; align-items: center; justify-content: flex-end; }
+  .maps-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--primary); text-decoration: none;
+    padding: 8px 14px; border-radius: 999px;
+    background: var(--primary-soft); border: 1px solid rgba(24, 24, 24, 0.06);
+    transition: background 0.16s ease, transform 0.12s ease;
+  }
+  .maps-link:active { transform: scale(0.98); background: var(--primary); color: #FFFFFF; }
+  .direct-card { background: linear-gradient(145deg, var(--primary) 0%, var(--primary-dark) 100%); color: #FFFFFF; border-radius: var(--radius-lg); padding: 22px 18px; margin-bottom: 14px; box-shadow: 0 12px 28px rgba(24, 24, 24, 0.18); }
+  .direct-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: var(--eyebrow-light); margin-bottom: 8px; }
+  .direct-card h2 { font-family: var(--font-display); font-size: 27px; font-weight: 600; line-height: 1.12; margin-bottom: 8px; }
+  .direct-card p { font-size: 13px; color: rgba(255,255,255,0.88); line-height: 1.5; margin-bottom: 16px; }
+  .emergency-list { display: flex; flex-direction: column; gap: 9px; }
+  .emergency-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 13px; border-radius: var(--radius-md); background: var(--bg); border: 1px solid var(--border); text-decoration: none; color: var(--text); }
+  .em-label { font-size: 13px; font-weight: 600; }
+  .em-sub { font-size: 11.5px; color: var(--text-muted); }
+  .em-num { font-size: 12.5px; font-weight: 700; color: var(--primary); white-space: nowrap; }
+  .footer-credit { text-align: center; padding: 14px 0 6px; font-size: 11.5px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.03em; }
+  .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; background: var(--nav-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); z-index: 40; }
+  .nav-btn { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px; border-radius: 12px; font-family: inherit; font-size: 11px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: color 0.16s ease, background 0.16s ease; }
+  .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+  .toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(16px); background: var(--text); color: #FFFFFF; font-size: 12.5px; font-weight: 600; padding: 10px 16px; border-radius: 999px; box-shadow: 0 10px 26px rgba(0,0,0,0.24); opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 60; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .lightbox { position: fixed; inset: 0; background: rgba(18,15,13,0.92); display: none; align-items: center; justify-content: center; flex-direction: column; padding: 20px; z-index: 80; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 76vh; border-radius: 14px; object-fit: contain; }
+  .lightbox-caption { color: #FAF8F5; font-size: 13px; font-weight: 500; margin-top: 12px; text-align: center; }
+</style>
+</head>
+<body class="theme-nature">
+<div class="app-shell">
+  <header class="hero">
+    <img class="hero-img" src="img/1.jpg" alt="Alojamento Rio Neiva">
+    <div class="hero-scrim"></div>
+    <div class="hero-topbar">
+      <div class="demo-pill" id="demoPill"></div>
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="pt" type="button">PT</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="es" type="button">ES</button>
+        <button class="lang-btn" data-lang="fr" type="button">FR</button>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-eyebrow" id="heroEyebrow"></div>
+      <h1 class="hero-title">Alojamento Rio Neiva</h1>
+      <div class="hero-address" id="heroAddress"></div>
+    </div>
+  </header>
+  <nav class="quick-actions" aria-label="Quick actions">
+    <button class="qa-btn" id="qaWifiBtn" type="button">
+      <span class="qa-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>
+      <span class="qa-label" id="qaWifi"></span>
+    </button>
+    <a class="qa-btn" href="https://www.google.com/maps/search/?api=1&query=Alojamento+Rio+Neiva+Tregosa+Barcelos+Portugal" target="_blank" rel="noopener">
+      <span class="qa-icon warm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+      <span class="qa-label" id="qaMaps"></span>
+    </a>
+    <button class="qa-btn" id="qaCheckinBtn" type="button">
+      <span class="qa-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+      <span class="qa-label" id="qaCheckin"></span>
+    </button>
+    <a class="qa-btn" href="https://wa.me/351919205472" target="_blank" rel="noopener">
+      <span class="qa-icon warm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+      <span class="qa-label" id="qaWhatsapp"></span>
+    </a>
+  </nav>
+  <main class="main-content">
+    <section class="tab-panel active" id="panel-stay">
+      <div class="card" id="wifiCard">
+        <div class="card-header">
+          <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div>
+          <div><h2 class="card-title" id="wifiTitle"></h2><div class="card-subtitle" id="wifiSubtitle"></div></div>
+        </div>
+        <div class="wifi-grid">
+          <div class="wifi-box"><div class="wifi-box-label" id="wifiNetLabel"></div><div class="wifi-box-val">RioNeiva-5G</div></div>
+          <div class="wifi-box"><div class="wifi-box-label" id="wifiPassLabel"></div><div class="wifi-box-val mono">Minho2026!</div></div>
+        </div>
+        <button class="btn-primary" id="copyWifiBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copyWifiText"></span></button>
+        <div class="placeholder-note" id="wifiPlaceholder"></div>
+      </div>
+      <div class="card" id="checkinCard">
+        <div class="card-header">
+          <div class="card-icon terracotta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><h2 class="card-title" id="checkinTitle"></h2><div class="card-subtitle">Tregosa, Barcelos (Minho)</div></div>
+        </div>
+        <div class="time-pills">
+          <div class="time-pill"><div class="time-pill-label" id="checkinLabel"></div><div class="time-pill-val" id="checkinFrom"></div></div>
+          <div class="time-pill"><div class="time-pill-label" id="checkoutLabel"></div><div class="time-pill-val" id="checkoutUntil"></div></div>
+        </div>
+        <div class="steps-list" id="checkinSteps"></div>
+        <div class="luggage-note"><strong id="luggageTitle"></strong><span id="luggageDesc"></span></div>
+        <div class="placeholder-note" id="checkinPlaceholder"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <div><h2 class="card-title" id="manualTitle"></h2><div class="card-subtitle" id="manualSubtitle"></div></div>
+        </div>
+        <div class="accordion-list" id="accordionList"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon terracotta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+          <div><h2 class="card-title" id="galleryTitle"></h2><div class="card-subtitle" id="gallerySubtitle"></div></div>
+        </div>
+        <div class="gallery-strip" id="galleryStrip"></div>
+      </div>
+      <div class="footer-credit footerCreditText"></div>
+    </section>
+    <section class="tab-panel" id="panel-local">
+      <div class="section-intro"><h2 id="localHeaderTitle"></h2><p id="localHeaderDesc"></p></div>
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="places-list" id="placesList"></div>
+      <div class="footer-credit footerCreditText"></div>
+    </section>
+    <section class="tab-panel" id="panel-contact">
+      <div class="direct-card">
+        <span class="direct-badge" id="directBadge"></span>
+        <h2 id="directTitle"></h2>
+        <p id="directDesc"></p>
+        <a class="btn-primary btn-terracotta" id="directWaBtn" href="https://wa.me/351919205472" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span id="directBtnText"></span></a>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><h2 class="card-title" id="hostCardTitle"></h2><div class="card-subtitle">Alojamento Rio Neiva · Tregosa, Barcelos / Minho</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--text-2);margin-bottom:14px;line-height:1.5;" id="hostCardDesc"></p>
+        <a class="btn-primary" href="https://wa.me/351919205472" target="_blank" rel="noopener"><span id="hostWaBtn"></span></a>
+        <a class="btn-outline" href="https://www.airbnb.pt/rooms/1688412615971029051" target="_blank" rel="noopener"><span id="hostAirbnbBtn"></span></a>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon terracotta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div><h2 class="card-title" id="emergencyTitle"></h2><div class="card-subtitle">Tregosa, Barcelos / Minho · Portugal</div></div>
+        </div>
+        <div class="emergency-list" id="emergencyList"></div>
+      </div>
+      <div class="footer-credit footerCreditText"></div>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-btn active" data-tab="stay" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span id="tabStayLabel"></span></button>
+    <button class="nav-btn" data-tab="local" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg><span id="tabLocalLabel"></span></button>
+    <button class="nav-btn" data-tab="contact" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span id="tabContactLabel"></span></button>
+  </nav>
+  <div class="toast" id="toast"></div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true"><img id="lightboxImg" src="" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
+</div>
+<script>
+  var I18N = {"pt": {"demoPill": "Amostra · Teixeira Web Studio", "eyebrow": "TREGOSA · BARCELOS · MINHO", "address": "Tregosa, Barcelos (Minho)", "qaWifi": "Wi-Fi", "qaMaps": "Como chegar", "qaCheckin": "Check-in", "qaWhatsapp": "WhatsApp", "tabStay": "A Casa", "tabLocal": "Guia Local", "tabContact": "Contacto", "wifiTitle": "Wi-Fi do Alojamento", "wifiSubtitle": "Toque para copiar a password na hora", "wifiNetLabel": "REDE", "wifiPassLabel": "PASSWORD", "wifiCopyBtn": "Copiar password", "wifiCopiedBtn": "Password copiada", "wifiToast": "Password copiada: Minho2026!", "placeholderNote": "Dados de exemplo · personalizável com os dados reais", "checkinTitle": "Check-in e Check-out", "checkinLabel": "CHECK-IN", "checkoutLabel": "CHECK-OUT", "checkinFrom": "A partir das 15:00", "checkoutUntil": "Até às 11:00", "checkinSteps": [{"title": "Chegada a Alojamento Rio Neiva", "desc": "Siga a localização no Google Maps até Tregosa, Barcelos (Minho). Estacionamento gratuito disponível junto à propriedade."}, {"title": "Acesso autónomo e simples", "desc": "O código do cofre de chaves ou fechadura eletrónica é enviado por WhatsApp na manhã da sua chegada (exemplo: #4821*)."}, {"title": "Apoio direto no WhatsApp", "desc": "Qualquer dúvida à chegada ou durante a estadia, estamos sempre a uma mensagem de distância no WhatsApp."}], "luggageTitle": "Chega mais cedo ou sai mais tarde?", "luggageDesc": "Avise-nos pelo WhatsApp na véspera para verificarmos a possibilidade de check-in antecipado ou guarda de bagagem.", "manualTitle": "Manual da Casa", "manualSubtitle": "Tudo explicado de forma simples", "accordions": [{"title": "Climatização e Conforto", "body": "Regule o ar condicionado ou aquecimento para uma temperatura confortável (21°C a 23°C) e desligue os equipamentos ao sair."}, {"title": "Cozinha e Café", "body": "Encontra máquina de café com cápsulas de boas-vindas e utensílios essenciais. Agradecemos que deixe a loiça lavada ou na máquina antes do check-out."}, {"title": "Piscina e Espaços Exteriores", "body": "Toalhas de piscina disponíveis no alojamento. Por favor, evite levar copos de vidro para a zona da piscina e supervisione sempre as crianças."}, {"title": "Lixo e Reciclagem", "body": "Separe o lixo orgânico e reciclável nos recipientes indicados. Os ecopontos ficam junto à entrada da rua ou zona de estacionamento."}, {"title": "Regras da Casa e Silêncio", "body": "Horário de silêncio entre as 22:00 e as 08:00. Não é permitido fumar no interior nem realizar festas. Obrigado por cuidar do espaço como se fosse seu."}], "galleryTitle": "Os Espaços", "gallerySubtitle": "Deslize e toque numa foto para ampliar", "galleryCaptions": ["Zona de piscina e espreguiçadeiras", "Sala ampla para grupos e famílias", "Quarto luminoso e moderno", "Quarto com acesso direto ao jardim", "Churrasqueira tradicional em granito"], "localHeaderTitle": "Minho à Sua Volta", "localHeaderDesc": "A melhor gastronomia de Barcelos e Viana do Castelo, o rio Neiva, praias atlânticas e serviços essenciais perto de Tregosa.", "filters": {"all": "Todos", "restaurants": "Restaurantes", "cafes": "Cafés", "visit": "Visitar", "essentials": "Essenciais"}, "openMaps": "Abrir no Google Maps", "localPick": "Destaque local", "insiderTipLabel": "Dica local", "directBadge": "RESERVA DIRETA · MELHOR PREÇO", "directTitle": "Gostou da sua estadia?", "directDesc": "Da próxima vez que visitar Barcelos / Minho, reserve diretamente connosco sem taxas de plataformas e com contacto direto.", "directBtn": "Reservar direto no WhatsApp", "directWaText": "Boa tarde! Gostei muito do Alojamento Rio Neiva e gostaria de saber disponibilidade para reservar diretamente.", "hostCardTitle": "Fale Connosco", "hostCardDesc": "Precisa de ajuda durante a estadia, de uma recomendação extra ou de apoio com o check-in? Escreva-nos diretamente.", "hostWaBtn": "Enviar mensagem no WhatsApp", "hostAirbnbBtn": "Ver anúncio no Airbnb", "emergencyTitle": "Contactos Úteis e Emergência", "emergencies": [{"label": "Emergência Nacional", "sub": "Polícia, Bombeiros e Ambulância (24h)", "num": "112", "tel": "112"}, {"label": "SNS 24 Saúde", "sub": "Aconselhamento médico por telefone", "num": "808 24 24 24", "tel": "+351808242424"}, {"label": "Anfitrião (WhatsApp)", "sub": "Alojamento Rio Neiva", "num": "Mensagem direta", "tel": ""}], "footerCredit": "Guia Digital de Hóspedes · Teixeira Web Studio"}, "en": {"demoPill": "Sample · Teixeira Web Studio", "eyebrow": "TREGOSA · BARCELOS · MINHO", "address": "Tregosa, Barcelos (Minho)", "qaWifi": "Wi-Fi", "qaMaps": "Directions", "qaCheckin": "Check-in", "qaWhatsapp": "WhatsApp", "tabStay": "The Stay", "tabLocal": "Local Guide", "tabContact": "Contact", "wifiTitle": "House Wi-Fi", "wifiSubtitle": "Tap to copy the password instantly", "wifiNetLabel": "NETWORK", "wifiPassLabel": "PASSWORD", "wifiCopyBtn": "Copy password", "wifiCopiedBtn": "Password copied", "wifiToast": "Password copied: Minho2026!", "placeholderNote": "Sample details · customizable with your real details", "checkinTitle": "Check-in & Check-out", "checkinLabel": "CHECK-IN", "checkoutLabel": "CHECK-OUT", "checkinFrom": "From 15:00", "checkoutUntil": "Until 11:00", "checkinSteps": [{"title": "Arriving at Alojamento Rio Neiva", "desc": "Follow Google Maps straight to Tregosa, Barcelos (Minho). Free parking is available right by the property."}, {"title": "Easy self check-in", "desc": "Your keybox or smart-lock code is sent via WhatsApp on the morning of arrival (sample: #4821*)."}, {"title": "Direct WhatsApp support", "desc": "If you need anything on arrival or during your stay, just send us a quick WhatsApp message."}], "luggageTitle": "Arriving early or leaving late?", "luggageDesc": "Message us on WhatsApp the day before so we can check early check-in or luggage drop-off availability.", "manualTitle": "House Manual", "manualSubtitle": "Everything explained simply", "accordions": [{"title": "Climate & Comfort", "body": "Set air conditioning or heating to a comfortable 21°C to 23°C and please switch off units when heading out."}, {"title": "Kitchen & Coffee", "body": "Welcome coffee capsules and essential cookware are ready for you. Please wash dishes or start the dishwasher before check-out."}, {"title": "Pool & Outdoor Areas", "body": "Pool towels are provided. Please avoid bringing glass near the pool deck and always supervise children."}, {"title": "Trash & Recycling", "body": "Please separate recycling and general waste using the bins provided. Public recycling containers are located right down the road."}, {"title": "House Rules & Quiet Hours", "body": "Quiet hours are observed from 22:00 to 08:00. No indoor smoking or parties. Thank you for treating the home with care."}], "galleryTitle": "The Property", "gallerySubtitle": "Swipe and tap any photo to enlarge", "galleryCaptions": ["Pool deck and sun loungers", "Spacious lounge for groups and families", "Bright modern bedroom", "Bedroom with direct garden access", "Traditional granite barbecue"], "localHeaderTitle": "Discover Minho", "localHeaderDesc": "The finest Barcelos and Viana do Castelo dining, the Neiva River, Atlantic beaches and daily essentials near Tregosa.", "filters": {"all": "All", "restaurants": "Restaurants", "cafes": "Cafés", "visit": "Sights", "essentials": "Essentials"}, "openMaps": "Open in Google Maps", "localPick": "Local Pick", "insiderTipLabel": "Local tip", "directBadge": "DIRECT BOOKING · BEST RATE", "directTitle": "Enjoyed your stay?", "directDesc": "Next time you visit Barcelos / Minho, book directly with us without platform fees and with personal support.", "directBtn": "Book direct on WhatsApp", "directWaText": "Hello! I loved staying at Alojamento Rio Neiva and would like to check availability for a direct booking.", "hostCardTitle": "Contact Your Host", "hostCardDesc": "Need anything during your stay, an extra local tip, or check-in assistance? Message us directly.", "hostWaBtn": "Message on WhatsApp", "hostAirbnbBtn": "View listing on Airbnb", "emergencyTitle": "Useful & Emergency Numbers", "emergencies": [{"label": "National Emergency", "sub": "Police, Fire & Ambulance (24h)", "num": "112", "tel": "112"}, {"label": "SNS 24 Health Line", "sub": "24h medical advice in Portugal", "num": "808 24 24 24", "tel": "+351808242424"}, {"label": "Your Host (WhatsApp)", "sub": "Alojamento Rio Neiva", "num": "Direct chat", "tel": ""}], "footerCredit": "Digital Guest Guide · Teixeira Web Studio"}, "es": {"demoPill": "Muestra · Teixeira Web Studio", "eyebrow": "TREGOSA · BARCELOS · MINHO", "address": "Tregosa, Barcelos (Minho)", "qaWifi": "Wi-Fi", "qaMaps": "Cómo llegar", "qaCheckin": "Check-in", "qaWhatsapp": "WhatsApp", "tabStay": "La Casa", "tabLocal": "Guía Local", "tabContact": "Contacto", "wifiTitle": "Wi-Fi del Alojamiento", "wifiSubtitle": "Toque para copiar la contraseña al instante", "wifiNetLabel": "RED", "wifiPassLabel": "CONTRASEÑA", "wifiCopyBtn": "Copiar contraseña", "wifiCopiedBtn": "Contraseña copiada", "wifiToast": "Contraseña copiada: Minho2026!", "placeholderNote": "Datos de muestra · personalizable con datos reales", "checkinTitle": "Check-in y Check-out", "checkinLabel": "CHECK-IN", "checkoutLabel": "CHECK-OUT", "checkinFrom": "A partir de las 15:00", "checkoutUntil": "Hasta las 11:00", "checkinSteps": [{"title": "Llegada a Alojamento Rio Neiva", "desc": "Siga Google Maps hasta Tregosa, Barcelos (Minho). Hay aparcamiento gratuito junto al alojamiento."}, {"title": "Acceso autónomo sencillo", "desc": "El código de la caja de llaves o cerradura electrónica se envía por WhatsApp la mañana de llegada (ejemplo: #4821*)."}, {"title": "Atención directa por WhatsApp", "desc": "Para cualquier duda al llegar o durante su estancia, escríbanos directamente por WhatsApp."}], "luggageTitle": "¿Llega antes o sale más tarde?", "luggageDesc": "Escríbanos por WhatsApp el día anterior para confirmar disponibilidad de entrada anticipada o consigna.", "manualTitle": "Manual de la Casa", "manualSubtitle": "Todo explicado de forma sencilla", "accordions": [{"title": "Climatización y Confort", "body": "Ajuste el aire acondicionado o la calefacción entre 21°C y 23°C y apáguelo al salir."}, {"title": "Cocina y Café", "body": "Encontrará cápsulas de café de bienvenida y menaje esencial. Le agradecemos dejar la vajilla limpia antes del check-out."}, {"title": "Piscina y Zonas Exteriores", "body": "Disponemos de toallas de piscina. Por favor, evite usar vidrio junto a la piscina y supervise siempre a los niños."}, {"title": "Basura y Reciclaje", "body": "Separe los residuos orgánicos y reciclables en los cubos indicados. Los contenedores de reciclaje están muy cerca del alojamiento."}, {"title": "Normas de la Casa y Silencio", "body": "Horario de silencio de 22:00 a 08:00. No está permitido fumar en el interior ni hacer fiestas. Gracias por cuidar el espacio."}], "galleryTitle": "Los Espacios", "gallerySubtitle": "Deslice y toque una foto para ampliar", "galleryCaptions": ["Zona de piscina y tumbonas", "Salón amplio para grupos y familias", "Dormitorio luminoso y moderno", "Dormitorio con acceso directo al jardín", "Barbacoa tradicional de granito"], "localHeaderTitle": "El Miño a su Alrededor", "localHeaderDesc": "Lo mejor de Barcelos y Viana do Castelo, el río Neiva, playas atlánticas y servicios cerca de Tregosa.", "filters": {"all": "Todos", "restaurants": "Restaurantes", "cafes": "Cafés", "visit": "Visitar", "essentials": "Esenciales"}, "openMaps": "Abrir en Google Maps", "localPick": "Destacado local", "insiderTipLabel": "Consejo local", "directBadge": "RESERVA DIRECTA · MEJOR PRECIO", "directTitle": "¿Le ha gustado su estancia?", "directDesc": "En su próxima visita a Barcelos / Minho, reserve directamente con nosotros sin comisiones de plataformas.", "directBtn": "Reservar directo por WhatsApp", "directWaText": "Hola, me encantó la estancia en Alojamento Rio Neiva y me gustaría consultar disponibilidad para reservar directamente.", "hostCardTitle": "Contacto Directo", "hostCardDesc": "¿Necesita ayuda durante su estancia o una recomendación local? Escríbanos directamente por WhatsApp.", "hostWaBtn": "Enviar mensaje por WhatsApp", "hostAirbnbBtn": "Ver anuncio en Airbnb", "emergencyTitle": "Teléfonos de Emergencia", "emergencies": [{"label": "Emergencias Nacional", "sub": "Policía, Bomberos y Ambulancia (24h)", "num": "112", "tel": "112"}, {"label": "SNS 24 Salud", "sub": "Asistencia médica telefónica", "num": "808 24 24 24", "tel": "+351808242424"}, {"label": "Anfitrión (WhatsApp)", "sub": "Alojamento Rio Neiva", "num": "Mensaje directo", "tel": ""}], "footerCredit": "Guía Digital de Huéspedes · Teixeira Web Studio"}, "fr": {"demoPill": "Aperçu · Teixeira Web Studio", "eyebrow": "TREGOSA · BARCELOS · MINHO", "address": "Tregosa, Barcelos (Minho)", "qaWifi": "Wi-Fi", "qaMaps": "Itinéraire", "qaCheckin": "Check-in", "qaWhatsapp": "WhatsApp", "tabStay": "La Maison", "tabLocal": "Guide Local", "tabContact": "Contact", "wifiTitle": "Wi-Fi du Logement", "wifiSubtitle": "Touchez pour copier le mot de passe", "wifiNetLabel": "RÉSEAU", "wifiPassLabel": "MOT DE PASSE", "wifiCopyBtn": "Copier le mot de passe", "wifiCopiedBtn": "Mot de passe copié", "wifiToast": "Mot de passe copié : Minho2026!", "placeholderNote": "Données d'exemple · personnalisable avec vos informations", "checkinTitle": "Arrivée et Départ", "checkinLabel": "ARRIVÉE", "checkoutLabel": "DÉPART", "checkinFrom": "À partir de 15h00", "checkoutUntil": "Jusqu'à 11h00", "checkinSteps": [{"title": "Arrivée à Alojamento Rio Neiva", "desc": "Suivez Google Maps jusqu'à Tregosa, Barcelos (Minho). Un parking gratuit est disponible sur place."}, {"title": "Arrivée autonome facile", "desc": "Le code de la boîte à clés ou serrure connectée est envoyé par WhatsApp le matin de votre arrivée (exemple : #4821*)."}, {"title": "Assistance directe sur WhatsApp", "desc": "Pour toute question à votre arrivée ou pendant le séjour, contactez-nous directement sur WhatsApp."}], "luggageTitle": "Arrivée anticipée ou départ tardif ?", "luggageDesc": "Contactez-nous sur WhatsApp la veille afin de vérifier les possibilités d'arrivée anticipée ou de bagagerie.", "manualTitle": "Manuel de la Maison", "manualSubtitle": "Tout expliqué simplement", "accordions": [{"title": "Climatisation et Confort", "body": "Réglez la climatisation ou le chauffage entre 21°C et 23°C et éteignez les appareils en sortant."}, {"title": "Cuisine et Café", "body": "Des capsules de café de bienvenue et l'équipement essentiel sont à votre disposition. Merci de laisser la vaisselle propre avant votre départ."}, {"title": "Piscine et Espaces Extérieurs", "body": "Des serviettes de piscine sont fournies. Merci d'éviter le verre autour du bassin et de surveiller les enfants."}, {"title": "Déchets et Tri Sélectif", "body": "Merci de trier vos déchets dans les bacs prévus à cet effet. Les points de recyclage se trouvent juste à proximité."}, {"title": "Règles de la Maison et Calme", "body": "Heures de calme respectées de 22h00 à 08h00. Interdiction de fumer à l'intérieur et d'organiser des fêtes. Merci de prendre soin des lieux."}], "galleryTitle": "Les Espaces", "gallerySubtitle": "Faites glisser et touchez pour agrandir", "galleryCaptions": ["Espace piscine et transats", "Grand salon pour groupes et familles", "Chambre lumineuse et moderne", "Chambre avec accès direct au jardin", "Barbecue traditionnel en granit"], "localHeaderTitle": "Découvrir le Minho", "localHeaderDesc": "Le meilleur de Barcelos et Viana do Castelo, la rivière Neiva, les plages atlantiques et les services près de Tregosa.", "filters": {"all": "Tous", "restaurants": "Restaurants", "cafes": "Cafés", "visit": "À voir", "essentials": "Essentiels"}, "openMaps": "Ouvrir dans Google Maps", "localPick": "Coup de cœur", "insiderTipLabel": "Conseil local", "directBadge": "RÉSERVATION DIRECTE · MEILLEUR TARIF", "directTitle": "Votre séjour vous a plu ?", "directDesc": "Lors de votre prochaine visite à Barcelos / Minho, réservez en direct avec nous sans frais de plateforme.", "directBtn": "Réserver en direct sur WhatsApp", "directWaText": "Bonjour ! J'ai adoré mon séjour à Alojamento Rio Neiva et j'aimerais connaître vos disponibilités pour réserver en direct.", "hostCardTitle": "Contacter Votre Hôte", "hostCardDesc": "Besoin d'aide pendant le séjour ou d'une recommandation locale ? Écrivez-nous directement sur WhatsApp.", "hostWaBtn": "Envoyer un message WhatsApp", "hostAirbnbBtn": "Voir l'annonce sur Airbnb", "emergencyTitle": "Numéros Utiles et Urgences", "emergencies": [{"label": "Urgences Nationales", "sub": "Police, Pompiers et Ambulance (24h/24)", "num": "112", "tel": "112"}, {"label": "SNS 24 Santé", "sub": "Conseil médical par téléphone", "num": "808 24 24 24", "tel": "+351808242424"}, {"label": "Votre Hôte (WhatsApp)", "sub": "Alojamento Rio Neiva", "num": "Message direct", "tel": ""}], "footerCredit": "Guide Numérique Voyageurs · Teixeira Web Studio"}};
+  var PLACES = [{"name": "Restaurante Pedra Furada", "category": "restaurants", "street": "Pedra Furada, Barcelos", "time": {"pt": "16 min de carro", "en": "16 min drive", "es": "16 min en coche", "fr": "16 min en voiture"}, "tip": {"pt": "Clássico minhoto desde 1946, célebre pelo galo assado, bacalhau e vitela assada em forno de lenha.", "en": "Minho classic since 1946, famous for roasted rooster, codfish and wood-fired veal.", "es": "Clásico del Miño desde 1946, famoso por el gallo asado, el bacalao y la ternera al horno de leña.", "fr": "Classique du Minho depuis 1946, réputé pour le coq rôti, la morue et le veau au feu de bois."}, "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Restaurante+Pedra+Furada+Barcelos"}, {"name": "Restaurante Bagoeira", "category": "restaurants", "street": "Avenida Dr. Sidónio Pais 495, Barcelos", "time": {"pt": "15 min de carro", "en": "15 min drive", "es": "15 min en coche", "fr": "15 min en voiture"}, "tip": {"pt": "Instituição no centro de Barcelos, ideal para provar arroz de pica no chão, bacalhau à moda do Minho e vinho verde.", "en": "A Barcelos institution in town, ideal for Minho codfish, traditional regional dishes and Vinho Verde.", "es": "Institución en el centro de Barcelos, ideal para probar bacalao al estilo del Miño y Vinho Verde.", "fr": "Institution au centre de Barcelos, idéale pour la morue du Minho et le Vinho Verde."}, "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Restaurante+Bagoeira+Barcelos"}, {"name": "Restaurante Camelo (Apúlia / Viana)", "category": "restaurants", "street": "Santa Marta de Portuzelo, Viana do Castelo", "time": {"pt": "15 min de carro", "en": "15 min drive", "es": "15 min en coche", "fr": "15 min en voiture"}, "tip": {"pt": "Recomendado pelo Guia Michelin, referência em cozinha tradicional minhota e sarrabulho.", "en": "Michelin Guide recommended landmark for authentic Minho cuisine and regional specialties.", "es": "Recomendado por la Guía Michelin, referencia en cocina tradicional del Miño.", "fr": "Recommandé par le Guide Michelin, référence de la cuisine traditionnelle du Minho."}, "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Restaurante+Camelo+Viana+do+Castelo"}, {"name": "Pastelaria Arantes (Barcelos)", "category": "cafes", "street": "Largo da Porta Nova, Barcelos", "time": {"pt": "14 min de carro", "en": "14 min drive", "es": "14 min en coche", "fr": "14 min en voiture"}, "tip": {"pt": "Esplanada no centro histórico de Barcelos para café, doces tradicionais e vistas para o jardim.", "en": "Sunny terrace in historic Barcelos for coffee, traditional pastries and people-watching.", "es": "Terraza en el centro histórico de Barcelos para café y repostería tradicional.", "fr": "Terrasse dans le centre historique de Barcelos pour le café et les pâtisseries traditionnelles."}, "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Largo+da+Porta+Nova+Barcelos"}, {"name": "Santuário de Santa Luzia (Viana do Castelo)", "category": "visit", "street": "Monte de Santa Luzia, Viana do Castelo", "time": {"pt": "20 min de carro", "en": "20 min drive", "es": "20 min en coche", "fr": "20 min en voiture"}, "tip": {"pt": "Uma das vistas panorâmicas mais bonitas de Portugal sobre o rio Lima, a cidade e o Atlântico.", "en": "One of Portugal's finest panoramic viewpoints overlooking the Lima River, city and Atlantic coast.", "es": "Una de las mejores panorámicas de Portugal sobre el río Lima, la ciudad y el Atlántico.", "fr": "L'un des plus beaux panoramas du Portugal sur le fleuve Lima, la ville et l'océan Atlantique."}, "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Santuario+de+Santa+Luzia+Viana+do+Castelo"}, {"name": "Ponte de Pedra sobre o Rio Neiva e Praias de Esposende", "category": "visit", "street": "Castelo do Neiva / Antas", "time": {"pt": "12 min de carro", "en": "12 min drive", "es": "12 min en coche", "fr": "12 min en voiture"}, "tip": {"pt": "Caminhe junto ao rio Neiva e desça até às praias atlânticas de Castelo do Neiva e Esposende.", "en": "Walk by the peaceful Neiva River and head down to the Atlantic beaches of Castelo do Neiva and Esposende.", "es": "Camine junto al río Neiva y baje a las playas atlánticas de Castelo do Neiva y Esposende.", "fr": "Promenez-vous au bord de la rivière Neiva puis rejoignez les plages de Castelo do Neiva et d'Esposende."}, "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Praia+de+Castelo+do+Neiva"}, {"name": "Centro Histórico de Barcelos e Feira Semanal", "category": "visit", "street": "Campo da República, Barcelos", "time": {"pt": "14 min de carro", "en": "14 min drive", "es": "14 min en coche", "fr": "14 min en voiture"}, "tip": {"pt": "A quinta-feira é dia da famosa Feira de Barcelos, a maior feira tradicional ao ar livre de artesanato e produtos locais.", "en": "Thursdays host the famous Barcelos Market, Portugal's largest traditional open-air craft and local produce market.", "es": "Los jueves se celebra la famosa Feria de Barcelos, el mayor mercado tradicional de artesanía y productos locales.", "fr": "Le jeudi se tient la célèbre foire de Barcelos, le plus grand marché traditionnel d'artisanat du pays."}, "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campo+da+Republica+Barcelos"}, {"name": "Supermercado e Farmácia em Durrães / Barroselas", "category": "essentials", "street": "Barroselas, Viana do Castelo", "time": {"pt": "6 min de carro", "en": "6 min drive", "es": "6 min en coche", "fr": "6 min en voiture"}, "tip": {"pt": "Supermercado, talho para a churrasqueira em granito, farmácia e multibanco a poucos minutos em Barroselas.", "en": "Supermarket, butcher for the granite BBQ, pharmacy and ATM just minutes away in Barroselas.", "es": "Supermercado, carnicería para la barbacoa, farmacia y cajero a pocos minutos en Barroselas.", "fr": "Supermarché, boucherie pour le barbecue en granit, pharmacie et distributeur à quelques minutes à Barroselas."}, "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Farmacia+Barroselas+Viana+do+Castelo"}];
+  var GALLERY_IMGS = ["img/2.jpg", "img/3.jpg", "img/4.jpg", "img/5.jpg", "img/6.jpg"];
+  var WIFI_PASS = "Minho2026!";
+  var WA_BASE = "https://wa.me/351919205472";
+  var currentLang = "pt";
+  var currentTab = "stay";
+  var currentFilter = "all";
+  var toastTimer = null;
+  var CAT_ICONS = {
+    restaurants: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>',
+    cafes: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>',
+    visit: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+    essentials: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>'
+  };
+  var ICON_WALK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-7 2 2v5"/><path d="M10 14l2-5 4 2 2 3"/><path d="M13 9l-3 1-2 3"/></svg>';
+  var ICON_CAR = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>';
+  var ICON_STAR = '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+  var ICON_PIN = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+  var ICON_TIP = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>';
+  var ICON_EXT = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
+  function isCarTime(txt) { return /carro|drive|coche|voiture/i.test(txt || ""); }
+  function hideToast() {
+    clearTimeout(toastTimer);
+    var el = document.getElementById("toast");
+    if (el) el.classList.remove("show");
+  }
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { el.classList.remove("show"); }, 2000);
+  }
+  function copyWifiPassword() {
+    var t = I18N[currentLang];
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(WIFI_PASS).catch(function(){}); }
+    var btn = document.getElementById("copyWifiBtn");
+    var txt = document.getElementById("copyWifiText");
+    btn.classList.add("copied");
+    txt.textContent = t.wifiCopiedBtn;
+    showToast(t.wifiToast);
+    setTimeout(function() { btn.classList.remove("copied"); txt.textContent = I18N[currentLang].wifiCopyBtn; }, 1900);
+  }
+  function setTab(tabName, scrollTargetId) {
+    currentTab = tabName;
+    document.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.remove("active"); });
+    document.getElementById("panel-" + tabName).classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(function(b) { b.classList.toggle("active", b.dataset.tab === tabName); });
+    if (scrollTargetId) {
+      var target = document.getElementById(scrollTargetId);
+      if (target) setTimeout(function() { target.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+  function renderPlaces() {
+    var t = I18N[currentLang];
+    var bar = document.getElementById("filterBar");
+    var cats = ["all", "restaurants", "cafes", "visit", "essentials"];
+    bar.innerHTML = cats.map(function(c) {
+      return "<button class=\"filter-pill " + (currentFilter === c ? "active" : "") + "\" data-filter=\"" + c + "\" type=\"button\">" + t.filters[c] + "</button>";
+    }).join("");
+    bar.querySelectorAll(".filter-pill").forEach(function(btn) {
+      btn.addEventListener("click", function() { currentFilter = btn.dataset.filter; renderPlaces(); });
+    });
+    var firstByCat = {};
+    PLACES.forEach(function(pl) { if (!firstByCat[pl.category]) firstByCat[pl.category] = pl.name; });
+    var filtered = currentFilter === "all" ? PLACES : PLACES.filter(function(p) { return p.category === currentFilter; });
+    document.getElementById("placesList").innerHTML = filtered.map(function(p) {
+      var timeTxt = p.time[currentLang];
+      var timeIcon = isCarTime(timeTxt) ? ICON_CAR : ICON_WALK;
+      var catIcon = CAT_ICONS[p.category] || CAT_ICONS.visit;
+      var isPick = firstByCat[p.category] === p.name;
+      var pickHtml = isPick ? "<span class=\"pick-badge\">" + ICON_STAR + t.localPick + "</span>" : "";
+      return "<article class=\"place-card cat-" + p.category + "\">" +
+        "<div class=\"place-meta-row\">" +
+          "<span class=\"cat-badge\">" + catIcon + t.filters[p.category] + "</span>" +
+          "<span class=\"walk-badge\">" + timeIcon + timeTxt + "</span>" +
+        "</div>" +
+        "<div class=\"place-title-row\"><h3 class=\"place-name\">" + p.name + "</h3>" + pickHtml + "</div>" +
+        "<div class=\"place-street\">" + ICON_PIN + "<span>" + p.street + "</span></div>" +
+        "<div class=\"place-tip-box\">" +
+          "<div class=\"tip-label\">" + ICON_TIP + t.insiderTipLabel + "</div>" +
+          "<p class=\"place-tip\">" + p.tip[currentLang] + "</p>" +
+        "</div>" +
+        "<div class=\"place-footer\">" +
+          "<a class=\"maps-link\" href=\"" + p.mapsUrl + "\" target=\"_blank\" rel=\"noopener\">" + ICON_PIN + "<span>" + t.openMaps + "</span>" + ICON_EXT + "</a>" +
+        "</div></article>";
+    }).join("");
+  }
+  function renderLanguage(lang) {
+    if (!I18N[lang]) lang = "pt";
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    var t = I18N[lang];
+    document.querySelectorAll(".lang-btn").forEach(function(b) { b.classList.toggle("active", b.dataset.lang === lang); });
+    document.getElementById("demoPill").textContent = t.demoPill;
+    document.getElementById("heroEyebrow").textContent = t.eyebrow;
+    document.getElementById("heroAddress").textContent = t.address;
+    document.getElementById("qaWifi").textContent = t.qaWifi;
+    document.getElementById("qaMaps").textContent = t.qaMaps;
+    document.getElementById("qaCheckin").textContent = t.qaCheckin;
+    document.getElementById("qaWhatsapp").textContent = t.qaWhatsapp;
+    document.getElementById("tabStayLabel").textContent = t.tabStay;
+    document.getElementById("tabLocalLabel").textContent = t.tabLocal;
+    document.getElementById("tabContactLabel").textContent = t.tabContact;
+    document.getElementById("wifiTitle").textContent = t.wifiTitle;
+    document.getElementById("wifiSubtitle").textContent = t.wifiSubtitle;
+    document.getElementById("wifiNetLabel").textContent = t.wifiNetLabel;
+    document.getElementById("wifiPassLabel").textContent = t.wifiPassLabel;
+    document.getElementById("copyWifiText").textContent = t.wifiCopyBtn;
+    document.getElementById("wifiPlaceholder").textContent = t.placeholderNote;
+    document.getElementById("checkinTitle").textContent = t.checkinTitle;
+    document.getElementById("checkinLabel").textContent = t.checkinLabel;
+    document.getElementById("checkoutLabel").textContent = t.checkoutLabel;
+    document.getElementById("checkinFrom").textContent = t.checkinFrom;
+    document.getElementById("checkoutUntil").textContent = t.checkoutUntil;
+    document.getElementById("checkinSteps").innerHTML = t.checkinSteps.map(function(s, idx) {
+      return "<div class=\"step-item\"><div class=\"step-num\">" + (idx + 1) + "</div><div><div class=\"step-title\">" + s.title + "</div><div class=\"step-desc\">" + s.desc + "</div></div></div>";
+    }).join("");
+    document.getElementById("luggageTitle").textContent = t.luggageTitle;
+    document.getElementById("luggageDesc").textContent = t.luggageDesc;
+    document.getElementById("checkinPlaceholder").textContent = t.placeholderNote;
+    document.getElementById("manualTitle").textContent = t.manualTitle;
+    document.getElementById("manualSubtitle").textContent = t.manualSubtitle;
+    var accEl = document.getElementById("accordionList");
+    accEl.innerHTML = t.accordions.map(function(a, idx) {
+      return "<div class=\"acc-item " + (idx === 0 ? "open" : "") + "\"><button class=\"acc-btn\" type=\"button\"><span>" + a.title + "</span><svg class=\"acc-chevron\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"6 9 12 15 18 9\"/></svg></button><div class=\"acc-body\">" + a.body + "</div></div>";
+    }).join("");
+    accEl.querySelectorAll(".acc-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() { btn.parentElement.classList.toggle("open"); });
+    });
+    document.getElementById("galleryTitle").textContent = t.galleryTitle;
+    document.getElementById("gallerySubtitle").textContent = t.gallerySubtitle;
+    var gEl = document.getElementById("galleryStrip");
+    gEl.innerHTML = GALLERY_IMGS.map(function(src, idx) {
+      var cap = t.galleryCaptions[idx] || "";
+      return "<div class=\"gallery-card\" data-idx=\"" + idx + "\"><img src=\"" + src + "\" alt=\"" + cap + "\" loading=\"lazy\"><div class=\"gallery-caption\">" + cap + "</div></div>";
+    }).join("");
+    gEl.querySelectorAll(".gallery-card").forEach(function(card) {
+      card.addEventListener("click", function() {
+        var i = Number(card.dataset.idx);
+        document.getElementById("lightboxImg").src = GALLERY_IMGS[i];
+        document.getElementById("lightboxCaption").textContent = t.galleryCaptions[i] || "";
+        document.getElementById("lightbox").classList.add("open");
+      });
+    });
+    document.getElementById("localHeaderTitle").textContent = t.localHeaderTitle;
+    document.getElementById("localHeaderDesc").textContent = t.localHeaderDesc;
+    renderPlaces();
+    document.getElementById("directBadge").textContent = t.directBadge;
+    document.getElementById("directTitle").textContent = t.directTitle;
+    document.getElementById("directDesc").textContent = t.directDesc;
+    document.getElementById("directBtnText").textContent = t.directBtn;
+    document.getElementById("directWaBtn").href = WA_BASE + "?text=" + encodeURIComponent(t.directWaText);
+    document.getElementById("hostCardTitle").textContent = t.hostCardTitle;
+    document.getElementById("hostCardDesc").textContent = t.hostCardDesc;
+    document.getElementById("hostWaBtn").textContent = t.hostWaBtn;
+    document.getElementById("hostAirbnbBtn").textContent = t.hostAirbnbBtn;
+    document.getElementById("emergencyTitle").textContent = t.emergencyTitle;
+    document.getElementById("emergencyList").innerHTML = t.emergencies.map(function(e) {
+      var href = e.tel ? "tel:" + e.tel : WA_BASE;
+      var attr = e.tel ? "" : " target=\"_blank\" rel=\"noopener\"";
+      return "<a class=\"emergency-row\" href=\"" + href + "\"" + attr + "><div><div class=\"em-label\">" + e.label + "</div><div class=\"em-sub\">" + e.sub + "</div></div><div class=\"em-num\">" + e.num + "</div></a>";
+    }).join("");
+    document.querySelectorAll(".footerCreditText").forEach(function(el) { el.textContent = t.footerCredit; });
+  }
+  document.querySelectorAll(".lang-btn").forEach(function(btn) { btn.addEventListener("click", function() { hideToast(); renderLanguage(btn.dataset.lang); }); });
+  document.querySelectorAll(".nav-btn").forEach(function(btn) { btn.addEventListener("click", function() { setTab(btn.dataset.tab); }); });
+  document.getElementById("copyWifiBtn").addEventListener("click", copyWifiPassword);
+  document.getElementById("qaWifiBtn").addEventListener("click", function() { setTab("stay", "wifiCard"); copyWifiPassword(); });
+  document.getElementById("qaCheckinBtn").addEventListener("click", function() { setTab("stay", "checkinCard"); });
+  document.getElementById("lightbox").addEventListener("click", function() { document.getElementById("lightbox").classList.remove("open"); });
+  var params = new URLSearchParams(window.location.search);
+  renderLanguage(params.get("lang") || "pt");
+  var initTab = params.get("tab") || "stay";
+  if (initTab && initTab !== "stay") { setTab(initTab); }
+</script>
+</body>
+</html>
